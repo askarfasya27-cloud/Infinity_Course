@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tentor &amp; Pembayaran — Infinity Course</title>
+  <link rel="icon" type="image/jpeg" href="assets/logo-square.jpg" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="mobile-topbar" class="mobile-topbar"></div>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+  <div class="app-layout">
+    <aside id="app-sidebar" class="sidebar"></aside>
+
+    <main class="app-main">
+      <!-- Page Header Card -->
+      <section class="page-header-card">
+        <div>
+          <h1 class="page-header-card__title">Tentor &amp; Pembayaran</h1>
+          <p class="page-header-card__desc">
+            Kelola daftar tentor pengajar serta pantau tagihan dan status pembayaran siswa Infinity Course.
+          </p>
+        </div>
+        <button type="button" id="btn-add-tutor" class="btn btn--primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          <span>Tambah Tentor</span>
+        </button>
+      </section>
+
+      <!-- Data Tentor Grid -->
+      <section style="margin-bottom: 24px;">
+        <h2 class="surface-card__title" style="margin-bottom: 12px;">Daftar Tentor Pengajar</h2>
+        <div id="tutors-grid" class="tutor-grid"></div>
+      </section>
+
+      <!-- Rekap Pembayaran Siswa -->
+      <section class="surface-card surface-card--flush">
+        <div style="padding: 18px 22px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;">
+          <div>
+            <h2 class="surface-card__title">Rekap Pembayaran Siswa</h2>
+            <p class="surface-card__subtitle">Perubahan status pembayaran di sini otomatis muncul pada fitur Cek NIM di Company Profile.</p>
+          </div>
+
+          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <select id="filter-status-bayar" class="filter-select" aria-label="Filter status pembayaran">
+              <option value="">Semua Status</option>
+              <option value="Lunas">Lunas</option>
+              <option value="Sebagian">Sebagian</option>
+              <option value="Belum Lunas">Belum Lunas</option>
+            </select>
+
+            <div class="input-wrap search-box" style="width: 240px;">
+              <span class="input-icon-left">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+              </span>
+              <input
+                type="search"
+                id="payment-search-input"
+                class="form-control form-control--with-icon-left"
+                placeholder="Cari NIM atau nama..."
+                aria-label="Cari NIM atau nama siswa"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>NIM</th>
+                <th>Nama Siswa</th>
+                <th>Kelas</th>
+                <th>Periode</th>
+                <th>Biaya Kursus</th>
+                <th>Sudah Dibayar</th>
+                <th>Sisa Tagihan</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="payments-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal: Tambah Tentor -->
+  <div id="tutor-modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="tutor-modal-title">
+    <div class="modal">
+      <div class="modal__header">
+        <h2 id="tutor-modal-title" class="modal__title">Tambah Tentor Baru</h2>
+        <button type="button" id="btn-close-tutor-modal" class="modal__close" aria-label="Tutup">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <form id="tutor-form">
+        <div class="modal__body">
+          <div class="form-group">
+            <label for="tut-nama">Nama Tentor</label>
+            <input type="text" id="tut-nama" class="form-control" placeholder="Contoh: Ms. Amanda Putri" required />
+          </div>
+          <div class="form-group">
+            <label for="tut-spec">Spesialisasi / Level</label>
+            <input type="text" id="tut-spec" class="form-control" placeholder="Contoh: Speaking &amp; Grammar (B1)" required />
+          </div>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="tut-kelas">Kelas Diampu</label>
+              <input type="text" id="tut-kelas" class="form-control" placeholder="Speaking Club B" required />
+            </div>
+            <div class="form-group">
+              <label for="tut-telp">Nomor Telepon</label>
+              <input type="text" id="tut-telp" class="form-control" placeholder="0812-0000-1111" required />
+            </div>
+          </div>
+        </div>
+        <div class="modal__footer">
+          <button type="button" id="btn-cancel-tutor-modal" class="btn btn--outline">Batal</button>
+          <button type="submit" class="btn btn--primary">Simpan Tentor</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Update Pembayaran Siswa -->
+  <div id="payment-modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="payment-modal-title">
+    <div class="modal modal--sm">
+      <div class="modal__header">
+        <h2 id="payment-modal-title" class="modal__title">Update Pembayaran</h2>
+        <button type="button" id="btn-close-payment-modal" class="modal__close" aria-label="Tutup">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <form id="payment-form">
+        <div class="modal__body">
+          <input type="hidden" id="pay-stu-id" />
+          <div style="margin-bottom: 14px;">
+            <div id="pay-stu-label" class="cell-strong" style="font-size: 15px;"></div>
+            <div id="pay-stu-nim" class="cell-code" style="font-size: 12.5px; color: var(--primary);"></div>
+          </div>
+          <div class="form-group">
+            <label for="pay-periode">Periode</label>
+            <input type="text" id="pay-periode" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label for="pay-biaya">Biaya Kursus (Rp)</label>
+            <input type="number" id="pay-biaya" class="form-control" min="0" step="10000" required />
+          </div>
+          <div class="form-group">
+            <label for="pay-dibayar">Nominal Sudah Dibayar (Rp)</label>
+            <input type="number" id="pay-dibayar" class="form-control" min="0" step="10000" required />
+          </div>
+        </div>
+        <div class="modal__footer">
+          <button type="button" id="btn-cancel-payment-modal" class="btn btn--outline">Batal</button>
+          <button type="submit" class="btn btn--primary">Simpan Pembayaran</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/store.js"></script>
+  <script src="js/auth-guard.js"></script>
+  <script src="js/pembayaran.js"></script>
+</body>
+</html>

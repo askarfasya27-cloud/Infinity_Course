@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Owner — Infinity Course</title>
+  <link rel="icon" type="image/jpeg" href="assets/logo-square.jpg" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="mobile-topbar" class="mobile-topbar"></div>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+  <div class="app-layout">
+    <aside id="app-sidebar" class="sidebar"></aside>
+
+    <main class="app-main">
+      <!-- Header Banner Card -->
+      <section class="page-header-card">
+        <div>
+          <h1 class="page-header-card__title">Welcome Back, Owner!</h1>
+          <p class="page-header-card__desc">
+            Ringkasan aktivitas kursus bahasa Inggris, status siswa, pengingat, pembayaran, dan jadwal kelas terdekat.
+          </p>
+        </div>
+
+        <div class="page-header-card__right">
+          <div class="date-chip" id="dashboard-date-chip">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#C21863" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            <span id="dashboard-date-text"></span>
+          </div>
+
+          <div class="owner-badge" id="dashboard-owner-badge"></div>
+        </div>
+      </section>
+
+      <!-- KPI Stats Grid -->
+      <section class="kpi-grid" aria-label="Ringkasan Statistik">
+        <article class="kpi-card">
+          <div class="kpi-card__top">
+            <span class="kpi-card__label">Total Siswa</span>
+            <div class="icon-circle icon-circle--round">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </div>
+          </div>
+          <div class="kpi-card__value" id="kpi-total-siswa">0</div>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-card__top">
+            <span class="kpi-card__label">Siswa Aktif</span>
+            <div class="icon-circle icon-circle--round">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="8.5" cy="7" r="4"></circle>
+                <polyline points="17 11 19 13 23 9"></polyline>
+              </svg>
+            </div>
+          </div>
+          <div class="kpi-card__value" id="kpi-siswa-aktif">0</div>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-card__top">
+            <span class="kpi-card__label">Jadwal Kelas</span>
+            <div class="icon-circle icon-circle--round">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+            </div>
+          </div>
+          <div class="kpi-card__value" id="kpi-jadwal-kelas">0</div>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-card__top">
+            <span class="kpi-card__label">Total Pembayaran Masuk</span>
+            <div class="icon-circle icon-circle--round">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                <line x1="2" y1="10" x2="22" y2="10"></line>
+              </svg>
+            </div>
+          </div>
+          <div class="kpi-card__value" id="kpi-total-bayar" style="font-size: 20px;">Rp 0</div>
+        </article>
+      </section>
+
+      <!-- Main Grid: Informasi Siswa Terbaru + Jadwal Terdekat -->
+      <section class="dashboard-grid">
+        <div style="display: flex; flex-direction: column; gap: 20px;">
+          <!-- Left Top: Recent Students Table -->
+          <article class="surface-card">
+            <div class="surface-card__header">
+              <div>
+                <h2 class="surface-card__title">Informasi Siswa Terbaru</h2>
+                <p class="surface-card__subtitle">Daftar ringkas siswa terdaftar beserta status pembayaran.</p>
+              </div>
+              <a href="siswa.html" class="btn btn--soft btn--sm">Lihat Data Siswa</a>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table data-table--compact">
+                <thead>
+                  <tr>
+                    <th>NIM</th>
+                    <th>Nama Siswa</th>
+                    <th>Kelas</th>
+                    <th>Tentor</th>
+                    <th>Pembayaran</th>
+                  </tr>
+                </thead>
+                <tbody id="dashboard-students-body"></tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- Left Bottom: Pengingat / Remember Owner -->
+          <article class="surface-card">
+            <div class="surface-card__header" style="margin-bottom: 12px;">
+              <div>
+                <h2 class="surface-card__title">Pengingat Owner (Remember)</h2>
+                <p class="surface-card__subtitle">Catatan tindak lanjut pembayaran, tentor, dan operasional kelas.</p>
+              </div>
+              <a href="pembayaran.html" class="btn btn--soft btn--sm">Kelola Pembayaran</a>
+            </div>
+
+            <form id="reminder-form" class="reminder-form">
+              <input
+                type="text"
+                id="reminder-input"
+                class="form-control"
+                placeholder="Tambah pengingat baru untuk owner..."
+                required
+              />
+              <select id="reminder-tag" class="filter-select" style="height: 38px;">
+                <option value="Pembayaran">Pembayaran</option>
+                <option value="Jadwal">Jadwal</option>
+                <option value="Tentor">Tentor</option>
+                <option value="Catatan">Catatan</option>
+              </select>
+              <button type="submit" class="btn btn--primary btn--sm">Tambah</button>
+            </form>
+
+            <div id="reminder-list" class="reminder-list"></div>
+          </article>
+        </div>
+
+        <!-- Right: Upcoming Schedules -->
+        <article class="surface-card">
+          <div class="surface-card__header" style="flex-direction: column; gap: 12px;">
+            <div>
+              <h2 class="surface-card__title">Jadwal Terdekat</h2>
+              <p class="surface-card__subtitle">Sesi kelas yang akan berlangsung.</p>
+            </div>
+            <a href="jadwal.html" class="btn btn--soft btn--sm">Lihat Rekap Jadwal</a>
+          </div>
+
+          <div class="upcoming-list" id="dashboard-upcoming-list"></div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/store.js"></script>
+  <script src="js/auth-guard.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

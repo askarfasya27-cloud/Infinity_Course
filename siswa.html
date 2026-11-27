@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data Siswa — Infinity Course</title>
+  <link rel="icon" type="image/jpeg" href="assets/logo-square.jpg" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="mobile-topbar" class="mobile-topbar"></div>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+  <div class="app-layout">
+    <aside id="app-sidebar" class="sidebar"></aside>
+
+    <main class="app-main">
+      <!-- Page Header Card -->
+      <section class="page-header-card">
+        <div>
+          <h1 class="page-header-card__title">Data Siswa</h1>
+          <p class="page-header-card__desc">
+            Pusat pencatatan NIM, kelas, tentor, jadwal, status belajar, dan pembayaran siswa Infinity Course.
+          </p>
+        </div>
+        <button type="button" id="btn-add-student" class="btn btn--primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          <span>Tambah Data Siswa</span>
+        </button>
+      </section>
+
+      <!-- Table Card -->
+      <section class="surface-card surface-card--flush">
+        <div style="padding: 18px 22px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;">
+          <div class="input-wrap search-box">
+            <span class="input-icon-left">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </span>
+            <input
+              type="search"
+              id="student-search-input"
+              class="form-control form-control--with-icon-left"
+              placeholder="Cari nama, NIM, atau kelas..."
+              aria-label="Cari nama, NIM, atau kelas"
+            />
+          </div>
+
+          <div class="count-label" id="student-count-label">Menampilkan 0 siswa</div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>NIM</th>
+                <th>Nama Siswa</th>
+                <th>No. Telepon</th>
+                <th>Kelas &amp; Level</th>
+                <th>Tentor</th>
+                <th>Biaya / Dibayar</th>
+                <th>Pembayaran</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="students-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal: Tambah / Edit Data Siswa -->
+  <div id="student-modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="student-modal-title">
+    <div class="modal">
+      <div class="modal__header">
+        <h2 id="student-modal-title" class="modal__title">Tambah Data Siswa</h2>
+        <button type="button" id="btn-close-student-modal" class="modal__close" aria-label="Tutup modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <form id="student-form">
+        <div class="modal__body">
+          <input type="hidden" id="stu-id" />
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="stu-nim">NIM (Kode Cek Siswa)</label>
+              <input type="text" id="stu-nim" class="form-control" required />
+            </div>
+
+            <div class="form-group">
+              <label for="stu-status">Status Siswa</label>
+              <select id="stu-status" class="form-control" required>
+                <option value="Aktif">Aktif</option>
+                <option value="Cuti">Cuti</option>
+                <option value="Nonaktif">Nonaktif</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="stu-nama">Nama Lengkap Siswa</label>
+            <input type="text" id="stu-nama" class="form-control" placeholder="Contoh: Nadia Kusuma" required />
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="stu-gender">Jenis Kelamin</label>
+              <select id="stu-gender" class="form-control" required>
+                <option value="Perempuan">Perempuan</option>
+                <option value="Laki-laki">Laki-laki</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="stu-telepon">Nomor Telepon</label>
+              <input type="text" id="stu-telepon" class="form-control" placeholder="0812-3456-7890" required />
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="stu-kelas">Kelas</label>
+              <select id="stu-kelas" class="form-control" required>
+                <option value="Kids Starter A">Kids Starter A</option>
+                <option value="Teen Grammar B">Teen Grammar B</option>
+                <option value="Speaking Club A">Speaking Club A</option>
+                <option value="TOEFL Prep C">TOEFL Prep C</option>
+                <option value="Private Class">Private Class</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="stu-level">Level Bahasa Inggris</label>
+              <select id="stu-level" class="form-control" required>
+                <option value="Beginner (A1)">Beginner (A1)</option>
+                <option value="Elementary (A2)">Elementary (A2)</option>
+                <option value="Intermediate (B1)">Intermediate (B1)</option>
+                <option value="Upper-Int (B2)">Upper-Int (B2)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="stu-tentor">Tentor Pengajar</label>
+              <input type="text" id="stu-tentor" class="form-control" placeholder="Ms. Clara Wijaya" required />
+            </div>
+
+            <div class="form-group">
+              <label for="stu-jadwal">Jadwal Ringkas</label>
+              <input type="text" id="stu-jadwal" class="form-control" placeholder="Senin & Kamis, 15:30 - 17:00" required />
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="stu-biaya">Biaya Kursus (Rp)</label>
+              <input type="number" id="stu-biaya" class="form-control" min="0" step="10000" required />
+            </div>
+
+            <div class="form-group">
+              <label for="stu-dibayar">Sudah Dibayar (Rp)</label>
+              <input type="number" id="stu-dibayar" class="form-control" min="0" step="10000" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="stu-periode">Periode Pembayaran</label>
+            <input type="text" id="stu-periode" class="form-control" placeholder="November 2026" required />
+          </div>
+        </div>
+
+        <div class="modal__footer">
+          <button type="button" id="btn-cancel-student-modal" class="btn btn--outline">Batal</button>
+          <button type="submit" class="btn btn--primary" id="btn-save-student">Simpan Data</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Konfirmasi Hapus Siswa -->
+  <div id="delete-student-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="delete-student-title">
+    <div class="modal modal--sm">
+      <div class="modal__header">
+        <h2 id="delete-student-title" class="modal__title">Hapus Data Siswa</h2>
+        <button type="button" id="btn-close-delete-student" class="modal__close" aria-label="Tutup">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal__body">
+        <p style="color: var(--text-body);">
+          Apakah Anda yakin ingin menghapus data siswa <strong id="delete-student-name" style="color: var(--navy);"></strong>? Tindakan ini tidak dapat dibatalkan.
+        </p>
+      </div>
+      <div class="modal__footer">
+        <button type="button" id="btn-cancel-delete-student" class="btn btn--outline">Batal</button>
+        <button type="button" id="btn-confirm-delete-student" class="btn btn--primary" style="background-color: #CF3434;">Ya, Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/store.js"></script>
+  <script src="js/auth-guard.js"></script>
+  <script src="js/siswa.js"></script>
+</body>
+</html>
